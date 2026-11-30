@@ -1901,7 +1901,19 @@
                     spinBtn.textContent = '...';
                 }
 
-                const prizeIndex = Math.floor(Math.random() * ROULETTE_PRIZES.length);
+                // Probabilidad ponderada: 70% Mimo enorme (índice 2) y 30% repartido entre las otras 3 opciones (10% cada una)
+                const roll = Math.random();
+                let prizeIndex = 2;
+                if (roll < 0.70) {
+                    prizeIndex = 2; // 🤗 Mimo enorme (7 de cada 10 veces)
+                } else if (roll < 0.80) {
+                    prizeIndex = 0; // 📺 Tele adicional (1 de cada 10 veces)
+                } else if (roll < 0.90) {
+                    prizeIndex = 1; // 🍬 Chuche gratis (1 de cada 10 veces)
+                } else {
+                    prizeIndex = 3; // 🍕 Cena / Postre VIP (1 de cada 10 veces)
+                }
+
                 const selectedPrize = ROULETTE_PRIZES[prizeIndex];
                 const sectorCenters = [45, 135, 225, 315];
                 const targetAngle = (360 - sectorCenters[prizeIndex]) % 360;
