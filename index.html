@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Diccionario Alfonso">
     <title>Aventura Ortográfica 3.º - Edición Alfonso</title>
+    <!-- Icono de Diccionario para acceso directo en tablet y navegador -->
+    <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Crect x='118' y='74' width='284' height='364' rx='32' fill='%231e3a8a' stroke='%23fef3c7' stroke-width='12'/%3E%3Crect x='118' y='74' width='44' height='364' rx='12' fill='%23172554'/%3E%3Cpath d='M162 386 H386 V422 H162 Z' fill='%23fef3c7'/%3E%3Cpolygon points='330,386 356,386 356,456 343,440 330,456' fill='%23ef4444'/%3E%3Ccircle cx='280' cy='210' r='64' fill='%23f59e0b' stroke='%23fef3c7' stroke-width='8'/%3E%3Ctext x='280' y='232' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='64' fill='%230f172a'%3EA-Z%3C/text%3E%3Ctext x='280' y='326' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%23fde68a'%3EDICCIONARIO%3C/text%3E%3C/svg%3E">
+    <link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Crect x='118' y='74' width='284' height='364' rx='32' fill='%231e3a8a' stroke='%23fef3c7' stroke-width='12'/%3E%3Crect x='118' y='74' width='44' height='364' rx='12' fill='%23172554'/%3E%3Cpath d='M162 386 H386 V422 H162 Z' fill='%23fef3c7'/%3E%3Cpolygon points='330,386 356,386 356,456 343,440 330,456' fill='%23ef4444'/%3E%3Ccircle cx='280' cy='210' r='64' fill='%23f59e0b' stroke='%23fef3c7' stroke-width='8'/%3E%3Ctext x='280' y='232' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='64' fill='%230f172a'%3EA-Z%3C/text%3E%3Ctext x='280' y='326' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%23fde68a'%3EDICCIONARIO%3C/text%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Fredoka y Nunito para máxima legibilidad infantil -->
@@ -2238,6 +2245,109 @@
                 overlay.classList.remove('flex');
             }
         }
+
+        /**
+         * GENERADOR AUTOMÁTICO DE ICONO PNG Y MANIFEST PARA ACCESO DIRECTO EN TABLET
+         * Convierte el diseño de diccionario en PNG de alta resolución (512x512)
+         * para que Android, Samsung Internet y Chrome lo usen al crear el acceso directo.
+         */
+        function setupDictionaryAppIcon() {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 512;
+                canvas.height = 512;
+                const ctx = canvas.getContext('2d');
+
+                // Fondo dorado redondeado
+                const grad = ctx.createLinearGradient(0, 0, 512, 512);
+                grad.addColorStop(0, '#fbbf24');
+                grad.addColorStop(1, '#d97706');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.roundRect(0, 0, 512, 512, 110);
+                ctx.fill();
+
+                // Cubierta azul del diccionario
+                ctx.fillStyle = '#1e3a8a';
+                ctx.strokeStyle = '#fef3c7';
+                ctx.lineWidth = 12;
+                ctx.beginPath();
+                ctx.roundRect(116, 72, 286, 368, 30);
+                ctx.fill();
+                ctx.stroke();
+
+                // Lomo oscuro izquierdo
+                ctx.fillStyle = '#172554';
+                ctx.beginPath();
+                ctx.roundRect(116, 72, 46, 368, [26, 0, 0, 26]);
+                ctx.fill();
+
+                // Hojas inferiores blancas/crema
+                ctx.fillStyle = '#fef3c7';
+                ctx.fillRect(162, 384, 232, 38);
+
+                // Marcapáginas rojo
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.moveTo(328, 384);
+                ctx.lineTo(358, 384);
+                ctx.lineTo(358, 458);
+                ctx.lineTo(343, 440);
+                ctx.lineTo(328, 458);
+                ctx.closePath();
+                ctx.fill();
+
+                // Emblema central A-Z
+                ctx.fillStyle = '#f59e0b';
+                ctx.strokeStyle = '#fef3c7';
+                ctx.lineWidth = 8;
+                ctx.beginPath();
+                ctx.arc(280, 206, 68, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '900 58px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('A-Z', 280, 208);
+
+                // Texto DICCIONARIO
+                ctx.fillStyle = '#fde68a';
+                ctx.font = '800 32px sans-serif';
+                ctx.fillText('DICCIONARIO', 280, 322);
+
+                const pngUrl = canvas.toDataURL('image/png');
+
+                // Actualizar etiquetas de icono para iOS / Android
+                const appleIcon = document.getElementById('apple-touch-icon');
+                const favIcon = document.getElementById('app-favicon');
+                if (appleIcon) appleIcon.href = pngUrl;
+                if (favIcon) favIcon.href = pngUrl;
+
+                // Crear manifiesto PWA dinámico para Android / Samsung Tablet
+                const manifest = {
+                    name: 'Aventura Ortográfica 3.º',
+                    short_name: 'Diccionario',
+                    start_url: window.location.href,
+                    display: 'standalone',
+                    background_color: '#0f172a',
+                    theme_color: '#0f172a',
+                    icons: [
+                        { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                    ]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const manifestLink = document.createElement('link');
+                manifestLink.rel = 'manifest';
+                manifestLink.href = URL.createObjectURL(manifestBlob);
+                document.head.appendChild(manifestLink);
+            } catch (e) {
+                console.warn('No se pudo generar el icono dinámico:', e);
+            }
+        }
+
+        setupDictionaryAppIcon();
 
         // Instancia global
         const app = new AventuraApp();
